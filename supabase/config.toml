@@ -1,0 +1,4 @@
+project_id = "bdmixhxgcgnxlrqfwumq"
+
+[functions.seed-demo]
+verify_jwt = false

@@ -1,0 +1,160 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* RentWise+ — Mission Control Design System
+   All tokens HSL. Dark, utilitarian, data-driven.
+*/
+
+@layer base {
+  :root {
+    /* Core surfaces */
+    --background: 240 6% 6%;          /* chassis */
+    --foreground: 240 5% 88%;         /* zinc-300 */
+
+    --card: 240 5% 10%;               /* foam */
+    --card-foreground: 0 0% 98%;
+
+    --popover: 240 6% 8%;
+    --popover-foreground: 240 5% 90%;
+
+    --primary: 21 90% 53%;            /* latch orange */
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 21 90% 47%;
+
+    --secondary: 240 5% 15%;          /* foam-hover */
+    --secondary-foreground: 240 5% 90%;
+
+    --muted: 240 5% 13%;
+    --muted-foreground: 240 5% 55%;
+
+    --accent: 240 5% 15%;
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 0 75% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 158 64% 42%;           /* verified emerald */
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 92% 55%;
+    --warning-foreground: 240 6% 6%;
+
+    --border: 240 5% 17%;             /* panel */
+    --input: 240 5% 14%;
+    --ring: 21 90% 53%;
+
+    --radius: 0.375rem;
+
+    /* Sidebar (used if introduced later) */
+    --sidebar-background: 240 6% 7%;
+    --sidebar-foreground: 240 5% 75%;
+    --sidebar-primary: 21 90% 53%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 5% 13%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 240 5% 17%;
+    --sidebar-ring: 21 90% 53%;
+
+    /* Premium effects */
+    --gradient-glow: radial-gradient(ellipse 80% 60% at 50% 0%, hsl(21 90% 53% / 0.18), transparent 70%);
+    --gradient-card: linear-gradient(180deg, hsl(240 5% 11%) 0%, hsl(240 5% 9%) 100%);
+    --gradient-mesh: radial-gradient(at 20% 0%, hsl(21 90% 53% / 0.08) 0px, transparent 50%),
+                     radial-gradient(at 80% 0%, hsl(200 90% 50% / 0.05) 0px, transparent 50%);
+
+    --shadow-card: 0 1px 0 hsl(0 0% 100% / 0.03) inset, 0 8px 24px -12px hsl(0 0% 0% / 0.6);
+    --shadow-elevated: 0 1px 0 hsl(0 0% 100% / 0.04) inset, 0 24px 48px -16px hsl(0 0% 0% / 0.7);
+    --shadow-glow: 0 0 0 1px hsl(21 90% 53% / 0.3), 0 8px 32px -8px hsl(21 90% 53% / 0.4);
+
+    --transition-base: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-spring: 400ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* Light mode kept identical to dark — Mission Control is dark-only */
+  .light {
+    --background: 240 6% 6%;
+    --foreground: 240 5% 88%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    @apply bg-background;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  h1, h2, h3, h4, h5, h6, .font-display {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  .font-mono, code, kbd {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-feature-settings: 'zero', 'cv02';
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.3);
+    color: hsl(var(--primary-foreground));
+  }
+
+  /* Subtle scrollbar */
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: hsl(var(--background)); }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 6px;
+    border: 2px solid hsl(var(--background));
+  }
+  ::-webkit-scrollbar-thumb:hover { background: hsl(var(--muted-foreground) / 0.5); }
+}
+
+@layer components {
+  /* Recessed card — feels like equipment foam cutout */
+  .panel {
+    @apply bg-card border border-border rounded-md;
+    box-shadow: var(--shadow-card);
+  }
+
+  .panel-elevated {
+    @apply bg-card border border-border rounded-md;
+    box-shadow: var(--shadow-elevated);
+  }
+
+  .panel-recessed {
+    @apply bg-background border border-border rounded-sm;
+    box-shadow: 0 2px 8px 0 hsl(0 0% 0% / 0.4) inset;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm text-[10px] font-bold uppercase tracking-widest border;
+  }
+
+  .label-mono {
+    @apply text-[10px] uppercase tracking-widest font-bold text-muted-foreground font-mono;
+  }
+
+  .glow-divider {
+    background: linear-gradient(90deg, transparent, hsl(var(--border)), transparent);
+    height: 1px;
+  }
+
+  .grid-bg {
+    background-image:
+      linear-gradient(hsl(var(--border) / 0.5) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--border) / 0.5) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 60% 50% at 50% 0%, black, transparent);
+  }
+}
